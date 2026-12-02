@@ -65,7 +65,14 @@ import com.bloomly.bloomly.ui.theme.LiberationSansFamily
 @Composable
 fun HomeScreen(
     uiState: HomeUiState,
-    onSearch: (String) -> Unit
+    onSearch: (String) -> Unit,
+    onNavSearch: () -> Unit,
+    onNavBuket: () -> Unit,
+    onNavHamper: () -> Unit,
+    onNavUang: () -> Unit,
+    onNavPromo: () -> Unit,
+    onNavPopular: () -> Unit,
+    onNavItems : (String) -> Unit
 ){
     val searchBarState = rememberTextFieldState()
 
@@ -140,8 +147,11 @@ fun HomeScreen(
                         painter = painterResource(R.drawable.icon_buket_80),
                         contentDescription = null,
                         modifier = Modifier
-                            .clickable(true, onClick = {})
-                            .background(MaterialTheme.colorScheme.secondary, RoundedCornerShape(12.dp))
+                            .clickable(true, onClick = onNavBuket)
+                            .background(
+                                MaterialTheme.colorScheme.secondary,
+                                RoundedCornerShape(12.dp)
+                            )
                             .padding(18.dp),
                         tint = MaterialTheme.colorScheme.tertiary
                     )
@@ -163,8 +173,11 @@ fun HomeScreen(
                         painter = painterResource(R.drawable.icon_hamper_80),
                         contentDescription = null,
                         modifier = Modifier
-                            .clickable(true, onClick = {})
-                            .background(MaterialTheme.colorScheme.secondary, RoundedCornerShape(12.dp))
+                            .clickable(true, onClick = onNavHamper)
+                            .background(
+                                MaterialTheme.colorScheme.secondary,
+                                RoundedCornerShape(12.dp)
+                            )
                             .padding(18.dp),
                         tint = MaterialTheme.colorScheme.tertiary
                     )
@@ -186,8 +199,11 @@ fun HomeScreen(
                         painter = painterResource(R.drawable.icon_custom_80),
                         contentDescription = null,
                         modifier = Modifier
-                            .clickable(true, onClick = {})
-                            .background(MaterialTheme.colorScheme.secondary, RoundedCornerShape(12.dp))
+                            .clickable(true, onClick = onNavUang)
+                            .background(
+                                MaterialTheme.colorScheme.secondary,
+                                RoundedCornerShape(12.dp)
+                            )
                             .padding(18.dp),
                         tint = MaterialTheme.colorScheme.tertiary
                     )
@@ -209,8 +225,11 @@ fun HomeScreen(
                         painter = painterResource(R.drawable.icon_promo_80),
                         contentDescription = null,
                         modifier = Modifier
-                            .clickable(true, onClick = {})
-                            .background(MaterialTheme.colorScheme.secondary, RoundedCornerShape(12.dp))
+                            .clickable(true, onClick = onNavPromo)
+                            .background(
+                                MaterialTheme.colorScheme.secondary,
+                                RoundedCornerShape(12.dp)
+                            )
                             .padding(18.dp),
                         tint = MaterialTheme.colorScheme.tertiary
                     )
@@ -224,7 +243,7 @@ fun HomeScreen(
             }
         }
         Spacer(Modifier.height(24.dp))
-        MiddleSection()
+        MiddleSection(onNavSearch)
         Spacer(Modifier.height(24.dp))
         Row(
             modifier = Modifier
@@ -240,7 +259,7 @@ fun HomeScreen(
             Text(
                 text = "Lihat Semua",
                 modifier = Modifier
-                    .clickable(onClick = {}),
+                    .clickable(onClick = onNavPopular),
                 fontFamily = LiberationSansFamily,
                 color = MaterialTheme.colorScheme.tertiary,
                 fontSize = 14.sp,
@@ -250,13 +269,14 @@ fun HomeScreen(
 
         when{
             uiState.isLoading -> LoadingCompose()
-            else -> ListPopularProduct( uiState.popularItems )
+            uiState.errorMessage != null -> ErrorCompose(uiState.errorMessage)
+            else -> ListPopularProduct( uiState.popularItems, onNavItems )
         }
     }
 }
 
 @Composable
-private fun MiddleSection(){
+private fun MiddleSection(onClick: () -> Unit){
     Row(
         modifier = Modifier
             .background(MaterialTheme.colorScheme.secondary, RoundedCornerShape(20.dp))
@@ -278,7 +298,7 @@ private fun MiddleSection(){
             )
             Spacer(Modifier.height(24.dp))
             Button(
-                onClick = {},
+                onClick = onClick,
                 modifier = Modifier
                     .padding(8.dp, 4.dp),
                 colors = ButtonDefaults.buttonColors(MaterialTheme.colorScheme.tertiary),
@@ -292,7 +312,7 @@ private fun MiddleSection(){
             }
         }
         Image(
-            painter = painterResource(id= R.drawable.placeholder_300x200),
+            painter = painterResource(id= R.drawable.hamper_thumb),
             contentDescription = null,
         )
     }
@@ -300,7 +320,7 @@ private fun MiddleSection(){
 
 @OptIn(ExperimentalGridApi::class)
 @Composable
-private fun ListPopularProduct(popularItems: List<Item>){
+private fun ListPopularProduct(popularItems: List<Item>, onClick: (String) -> Unit){
     Grid(
         config = {
             gap(20.dp)
@@ -312,8 +332,8 @@ private fun ListPopularProduct(popularItems: List<Item>){
         popularItems.forEach { item ->
 
             Card(
-//                modifier = Modifier
-//                    .fillMaxWidth(),
+                modifier = Modifier
+                    .clickable(onClick = { onClick(item.id) }),
                 colors = CardDefaults.cardColors(
                     MaterialTheme.colorScheme.primary,
                     Color.Black
@@ -363,6 +383,23 @@ fun LoadingCompose(){
         CircularProgressIndicator(
             color = MaterialTheme.colorScheme.tertiary,
             strokeWidth = 6.dp
+        )
+    }
+}
+
+@Composable
+fun ErrorCompose(error : String){
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(vertical = 64.dp),
+        contentAlignment = Alignment.Center
+    )
+    {
+        Text(
+            error,
+            fontFamily = LiberationSansFamily,
+            fontWeight = FontWeight.Normal
         )
     }
 }

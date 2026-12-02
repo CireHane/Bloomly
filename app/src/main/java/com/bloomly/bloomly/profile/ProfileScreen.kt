@@ -92,7 +92,7 @@ fun ProfileScreen(
             when{
                 uiState.isLoading -> LoadingScreen()
                 uiState.isLoggedOut -> onLoggedOut()
-                else -> MainScreen(onClickEdit, uiState)
+                else -> MainScreen(onClickEdit,onLoggedOut, uiState)
 //                else -> onLoggedOut()
             }
         }
@@ -109,6 +109,7 @@ private fun LoadingScreen(){
 @Composable
 private fun MainScreen(
     onClickEdit: () -> Unit,
+    onLoggedOut : () -> Unit,
     uiState: ProfileUiState
 ){
     Spacer(Modifier.height(32.dp))
@@ -211,9 +212,9 @@ private fun MainScreen(
         modifier = Modifier
             .fillMaxWidth()
     ) {
-        settingCard(Icons.Filled.Home,text = "Daftar Alamat Tersimpan", "top")
-        settingCard(Icons.Filled.List,text = "Daftar Alamat Tersimpan")
-        settingCard(Icons.Filled.Logout, text = "Keluar Akun", "bottom", Color.Red)
+        settingCard(Icons.Filled.Home,text = "Daftar Alamat Tersimpan", "top", onClick={})
+        settingCard(Icons.Filled.List,text = "Daftar Alamat Tersimpan", onClick = {})
+        settingCard(Icons.Filled.Logout, text = "Keluar Akun", "bottom", Color.Red, onClick = onLoggedOut)
 
     }
 }
@@ -238,7 +239,7 @@ private fun InfoCard(header: String, info: String, onClick: () -> Unit, isTextbo
         ) {
             Text(
                 text = info,
-                fontSize = 18.sp,
+                fontSize = 16.sp,
                 fontFamily = LiberationSansFamily,
                 color = Color(0xFF000000)
             )
@@ -254,7 +255,7 @@ private fun InfoCard(header: String, info: String, onClick: () -> Unit, isTextbo
 }
 
 @Composable
-private fun settingCard(icon: ImageVector, text: String, position:String? = null, color: Color? = null){
+private fun settingCard(icon: ImageVector, text: String, position:String? = null, color: Color? = null, onClick: () -> Unit){
     val roundedTop =
         if(position != null && position=="top")
             18.dp
@@ -268,7 +269,7 @@ private fun settingCard(icon: ImageVector, text: String, position:String? = null
             0.dp
     Row(
         Modifier
-            .clickable(onClick = {})
+            .clickable(onClick = onClick)
             .fillMaxWidth()
             .background(
                 MaterialTheme.colorScheme.primary,

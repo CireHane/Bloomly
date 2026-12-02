@@ -64,19 +64,24 @@ import kotlin.collections.forEach
 @Composable
 fun CatagorySearchScreen(
     uiState: CategorySearchUiState,
-    category: String = "",
     search: String = "",
+    filterStart: String = "",
+    sortStart: String = "",
     promoStart: Boolean = false,
     onBack: () -> Unit,
-    onSearch: (String) -> Unit
+    onSearch: (String) -> Unit,
+    onNavItems: (String) -> Unit,
+    onFilterChange: (Int) -> Unit,
+    onPromoChange : (Boolean) -> Unit,
+    onSortChange :  (Int) -> Unit,
 ) {
     val searchBarState = rememberTextFieldState(search)
     var categoryExpandState by remember { mutableStateOf(false) }
     var sortExpandState by remember { mutableStateOf(false) }
     var promoExpandState by remember { mutableStateOf(false) }
 
-    var filter by rememberSaveable { mutableStateOf(category) }
-    var sort by rememberSaveable { mutableStateOf("") }
+    var filter by rememberSaveable { mutableStateOf(filterStart) }
+    var sort by rememberSaveable { mutableStateOf(sortStart) }
     var promo by rememberSaveable { mutableStateOf(promoStart) }
 
     Column(
@@ -172,6 +177,7 @@ fun CatagorySearchScreen(
                         )},
                         onClick = {
                             filter = ""
+                            onFilterChange(-1)
                             categoryExpandState = false
                         }
                     )
@@ -183,6 +189,7 @@ fun CatagorySearchScreen(
                         )},
                         onClick = {
                             filter = "bunga"
+                            onFilterChange(0)
                             categoryExpandState = false
                         }
                     )
@@ -194,6 +201,7 @@ fun CatagorySearchScreen(
                         )},
                         onClick = {
                             filter = "hamper"
+                            onFilterChange(2)
                             categoryExpandState = false
                         }
                     )
@@ -205,6 +213,7 @@ fun CatagorySearchScreen(
                         )},
                         onClick = {
                             filter = "uang"
+                            onFilterChange(1)
                             categoryExpandState = false
                         }
                     )
@@ -253,6 +262,7 @@ fun CatagorySearchScreen(
                         onClick = {
                             sort = ""
                             sortExpandState = false
+                            onSortChange(-1)
                         }
                     )
                     DropdownMenuItem(
@@ -264,6 +274,7 @@ fun CatagorySearchScreen(
                         onClick = {
                             sort = "terlaris"
                             sortExpandState = false
+                            onSortChange(0)
                         }
                     )
                     DropdownMenuItem(
@@ -275,6 +286,7 @@ fun CatagorySearchScreen(
                         onClick = {
                             sort = "termurah"
                             sortExpandState = false
+                            onSortChange(1)
                         }
                     )
                 }
@@ -321,6 +333,7 @@ fun CatagorySearchScreen(
                         )},
                         onClick = {
                             promo = false
+                            onPromoChange(false)
                             promoExpandState = false
                         }
                     )
@@ -332,6 +345,7 @@ fun CatagorySearchScreen(
                         )},
                         onClick = {
                             promo = true
+                            onPromoChange(true)
                             promoExpandState = false
                         }
                     )
@@ -342,14 +356,14 @@ fun CatagorySearchScreen(
 
         when{
             uiState.isLoading -> LoadingCompose()
-            else -> ListProduct(uiState.items, {})
+            else -> ListProduct(uiState.items, onNavItems)
         }
     }
 }
 
 @OptIn(ExperimentalGridApi::class)
 @Composable
-private fun ListProduct(items: List<Item>, onProduct: (Int) -> Unit){
+private fun ListProduct(items: List<Item>, onProduct: (String) -> Unit){
     Grid(
         config = {
             gap(20.dp)

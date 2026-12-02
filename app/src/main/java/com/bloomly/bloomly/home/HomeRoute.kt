@@ -7,6 +7,13 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 
 @Composable
 fun HomeRoute(
+    onNavSearch: () -> Unit,
+    onNavBuket : () -> Unit,
+    onNavHamper : () -> Unit,
+    onNavUang : () -> Unit,
+    onNavPromo: () -> Unit,
+    onNavPopular: () -> Unit,
+    onNavItems : (String) -> Unit,
     onSearch : (String) -> Unit
 ) {
 
@@ -15,6 +22,13 @@ fun HomeRoute(
 
     HomeScreen(
         uiState = uiState,
-        onSearch = onSearch
+        onSearch = onSearch,
+        onNavSearch = onNavSearch,
+        onNavBuket = onNavBuket,
+        onNavHamper = onNavHamper,
+        onNavUang = onNavUang,
+        onNavPromo = onNavPromo,
+        onNavPopular = onNavPopular,
+        onNavItems = onNavItems
     )
 }

@@ -10,10 +10,13 @@ import com.bloomly.bloomly.home.HomeViewModel
 
 @Composable
 fun CategorySearchRoute(
-    category: String,
     search: String ="",
+    filterStart: String = "",
+    sortStart: String = "",
+    promoStart: Boolean = false,
     onBack: () -> Unit,
-    onSearch: (String) -> Unit
+    onSearch: (String) -> Unit,
+    onNavItems: (String) -> Unit,
 ) {
 
     val viewModel : CategorySearchViewModel = hiltViewModel()
@@ -21,9 +24,15 @@ fun CategorySearchRoute(
 
     CatagorySearchScreen(
         uiState = uiState,
-        category = category,
         search = search,
+        filterStart = filterStart,
+        sortStart = sortStart,
+        promoStart = promoStart,
         onBack = onBack,
-        onSearch = onSearch
+        onSearch = onSearch,
+        onNavItems = onNavItems,
+        onFilterChange = viewModel::onFilterChange,
+        onPromoChange = viewModel::onPromoChange,
+        onSortChange = viewModel::onSortChange
     )
 }

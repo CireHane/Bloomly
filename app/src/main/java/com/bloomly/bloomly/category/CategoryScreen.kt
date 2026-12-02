@@ -67,9 +67,9 @@ fun CategoryScreen(onBack: () -> Unit, onClickFlower: () -> Unit, onClickHamper:
             )
         }
 
-        CategoryCard(onClickFlower, "Buket Bunga", "Buket segat dan artificial", R.drawable.placeholder_300x200)
-        CategoryCard(onClickMoney, "Buket Uang", "Kado anti mainstream", R.drawable.placeholder_300x200)
-        CategoryCard(onClickHamper, "Hamper", "Makanan, gift, self care ...", R.drawable.placeholder_300x200)
+        CategoryCard(onClickFlower, "Buket Bunga", "Buket segat dan artificial", R.drawable.bucket_thumb)
+        CategoryCard(onClickMoney, "Buket Uang", "Kado anti mainstream", R.drawable.uang_thumb)
+        CategoryCard(onClickHamper, "Hamper", "Makanan, gift, self care ...", R.drawable.hamper_thumb)
     }
 }
 

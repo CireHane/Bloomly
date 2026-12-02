@@ -7,6 +7,7 @@ import com.bloomly.bloomly.data.Profile
 import com.bloomly.bloomly.data.ProfileRepository
 import com.bloomly.bloomly.profile.ProfileUiState
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -19,6 +20,7 @@ class HomeViewModel @Inject constructor(
     private val repository: HomeRepository
 ): ViewModel() {
 
+    private var loadedJob: Job? = null
     private val _uiState = MutableStateFlow(
         HomeUiState(
             isLoading = true,
@@ -32,10 +34,13 @@ class HomeViewModel @Inject constructor(
     }
 
     fun refresh(){
-        viewModelScope.launch {
+        loadedJob?.cancel()
+        loadedJob = viewModelScope.launch {
             _uiState.update { it.copy(isLoading = true, errorMessage = null) }
 
-            runCatching { repository.getPopular() }
+            val result = runCatching { repository.getPopular() }
+
+            result
                 .onSuccess { items ->
                     _uiState.update { it.copy(isLoading = false, popularItems = items) }
                 }

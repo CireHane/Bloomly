@@ -21,17 +21,21 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.navigation.NavController
+import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import androidx.navigation.navArgument
 import com.bloomly.bloomly.category.CategoryScreen
 import com.bloomly.bloomly.category.search.CatagorySearchScreen
 import com.bloomly.bloomly.category.search.CategorySearchRoute
 import com.bloomly.bloomly.home.HomeRoute
 import com.bloomly.bloomly.home.HomeScreen
+import com.bloomly.bloomly.product.ProductRoute
 import com.bloomly.bloomly.profile.ProfileRoute
 import kotlinx.coroutines.launch
+import okhttp3.Route
 
 @Preview
 @Composable
@@ -55,43 +59,119 @@ fun MainScreen(){
             modifier = Modifier.padding(padding)
         ){
             composable(Routes.Home.route) {
-                HomeRoute {  }
+                HomeRoute (
+                    onNavSearch = {
+                        navController.navigate(Routes.Search.route){
+                            launchSingleTop = true
+                        }
+                    },
+                    onNavBuket = {
+                        navController.navigate(Routes.Buket.route){
+                            launchSingleTop = true
+                        }
+                    },
+                    onNavHamper = {
+                        navController.navigate(Routes.Hamper.route){
+                            launchSingleTop = true
+                        }
+                    },
+                    onNavUang = {
+                        navController.navigate(Routes.Uang.route){
+                            launchSingleTop = true
+                        }
+                    },
+                    onNavPromo = {
+                        navController.navigate(Routes.Promo.route){
+                            launchSingleTop = true
+                        }
+                    },
+                    onNavPopular = {
+                        navController.navigate(Routes.Popular.route){
+                            launchSingleTop = true
+                        }
+                    },
+                    onNavItems = { id ->
+                        navController.navigate(Routes.Product.createRoute(id))
+                    }
+                ) {  }
             }
             composable(Routes.Category.route) {
                 CategoryScreen(
                     onBack = {navController.popBackStack()},
                     onClickFlower = {
-                        navController.navigate(Routes.Search.route){
+                        navController.navigate(Routes.Buket.route){
                             launchSingleTop = true
                         }
                     },
                     onClickHamper = {
-                        navController.navigate(Routes.Search.route){
+                        navController.navigate(Routes.Hamper.route){
                             launchSingleTop = true
                         }
                     },
                     onClickMoney = {
-                        navController.navigate(Routes.Search.route){
+                        navController.navigate(Routes.Uang.route){
                             launchSingleTop = true
                         }
                     }
                 )
             }
             composable(Routes.Buket.route){
-
+                CategorySearchRoute(
+                    filterStart = "bunga",
+                    onBack = { navController.popBackStack() },
+                    onSearch = {text -> print(text)},
+                    onNavItems = { id ->
+                        navController.navigate(Routes.Product.createRoute(id))
+                    }
+                )
             }
             composable(Routes.Hamper.route){
-
+                CategorySearchRoute(
+                    filterStart = "hamper",
+                    onBack = { navController.popBackStack() },
+                    onSearch = {text -> print(text)},
+                    onNavItems = { id ->
+                        navController.navigate(Routes.Product.createRoute(id))
+                    }
+                )
             }
             composable(Routes.Uang.route){
-
+                CategorySearchRoute(
+                    filterStart = "uang",
+                    onBack = { navController.popBackStack() },
+                    onSearch = {text -> print(text)},
+                    onNavItems = { id ->
+                        navController.navigate(Routes.Product.createRoute(id))
+                    }
+                )
+            }
+            composable(Routes.Promo.route){
+                CategorySearchRoute(
+                    promoStart = true,
+                    onBack = { navController.popBackStack() },
+                    onSearch = {text -> print(text)},
+                    onNavItems = { id ->
+                        navController.navigate(Routes.Product.createRoute(id))
+                    }
+                )
+            }
+            composable(Routes.Popular.route){
+                CategorySearchRoute(
+                    sortStart = "Terlaris",
+                    onBack = { navController.popBackStack() },
+                    onSearch = {text -> print(text)},
+                    onNavItems = { id ->
+                        navController.navigate(Routes.Product.createRoute(id))
+                    },
+                )
             }
             composable(Routes.Search.route){
                 CategorySearchRoute(
-                    category = "",
-                    search = "",
                     onBack = { navController.popBackStack() },
-                    onSearch = {text -> print(text)}
+                    onSearch = {text -> print(text)},
+                    onNavItems = { id ->
+                        navController.navigate(Routes.Product.createRoute(id))
+                    }
                 )
             }
             composable(Routes.Login.route) {
@@ -132,6 +212,17 @@ fun MainScreen(){
                         }
                     },
                     onClickEdit = {}
+                )
+            }
+
+            composable(
+                Routes.Product.route,
+                arguments = listOf(navArgument("id") {type = NavType.StringType})
+            )
+            {
+                ProductRoute(
+                    onBack = {navController.popBackStack()},
+                    onNavBuy = {}
                 )
             }
         }

@@ -65,4 +65,14 @@ dependencies {
     ksp(libs.dagger.hilt.compiler)
     implementation(libs.androidx.hilt.navigation)
 
+    implementation(libs.squareup.retrofit2.retrofit)
+    implementation (libs.squareup.okhttp3.okhttp)
+    implementation (libs.squareup.okhttp3.logging.interceptor)
+
+    implementation(libs.converter.moshi)
+    implementation(libs.moshi.kotlin)
+    ksp(libs.moshi.kotlin.codegen)
+
+    implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.6.3")
+    implementation("com.jakewharton.retrofit:retrofit2-kotlinx-serialization-converter:1.0.0")
 }

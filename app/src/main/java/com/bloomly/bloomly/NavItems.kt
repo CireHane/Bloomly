@@ -32,12 +32,6 @@ val NavItems = listOf<NavItem>(
 
     ),
     NavItem(
-        label      = "Pesanan",
-        route      = Routes.Login.route,
-        icon       = R.drawable.icon_pesanan_80,
-        iconFilled = R.drawable.icon_pesanan_filled_80
-    ),
-    NavItem(
         label      = "Profile",
         route      = Routes.Profile.route,
         icon       = R.drawable.icon_profile_80,
