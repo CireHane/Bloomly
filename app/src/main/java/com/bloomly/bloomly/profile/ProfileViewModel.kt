@@ -24,6 +24,21 @@ class ProfileViewModel @Inject constructor(
         refresh()
     }
 
+    fun onLogin(username : String){
+        viewModelScope.launch {
+            _uiState.update { it.copy(isLoading = true, errorMessage = null, currentProfile = null) }
+            profileRepository.login(username)
+        }
+
+    }
+
+    fun onLogout(){
+        viewModelScope.launch {
+            _uiState.update { it.copy(isLoading = true, errorMessage = null, currentProfile = null) }
+            profileRepository.logout()
+        }
+    }
+
     fun refresh(){
         viewModelScope.launch {
             _uiState.update { it.copy(isLoading = true, errorMessage = null) }

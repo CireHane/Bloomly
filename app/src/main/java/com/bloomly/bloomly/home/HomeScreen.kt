@@ -86,7 +86,13 @@ fun HomeScreen(
     ) {
         Spacer(Modifier.height(20.dp))
         Text(
-            text = "Hai, John!",
+            text = "Hai" +
+                    if(uiState.name==null){
+                        " There!"
+                    }
+                    else{
+                        ", ${uiState.name}!"
+                    },
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(vertical = 6.dp),

@@ -8,7 +8,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 @Composable
 fun ProductRoute(
     onBack: () -> Unit,
-    onNavBuy : () -> Unit
+    onNavBuy : (String) -> Unit
 ) {
 
     val viewModel : ProductViewModel = hiltViewModel()

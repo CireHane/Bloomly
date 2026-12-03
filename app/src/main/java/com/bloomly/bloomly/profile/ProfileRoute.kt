@@ -14,9 +14,10 @@ fun ProfileRoute( onBack : () -> Unit , onLoggedOut : () -> Unit, onClickEdit : 
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
 
     ProfileScreen(
+        uiState = uiState,
         onBack = onBack,
         onLoggedOut = onLoggedOut,
         onClickEdit = onClickEdit,
-        uiState = uiState
+        onLogout = viewModel::onLogout
     )
 }

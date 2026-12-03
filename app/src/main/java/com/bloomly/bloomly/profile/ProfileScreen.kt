@@ -55,10 +55,11 @@ import com.bloomly.bloomly.ui.theme.LiberationSansFamily
 
 @Composable
 fun ProfileScreen(
+    uiState: ProfileUiState,
     onBack : () -> Unit,
     onLoggedOut : () -> Unit,
     onClickEdit : () -> Unit,
-    uiState: ProfileUiState
+    onLogout : () -> Unit
 ){
     Scaffold(
         modifier = Modifier
@@ -92,7 +93,7 @@ fun ProfileScreen(
             when{
                 uiState.isLoading -> LoadingScreen()
                 uiState.isLoggedOut -> onLoggedOut()
-                else -> MainScreen(onClickEdit,onLoggedOut, uiState)
+                else -> MainScreen(onClickEdit,onLoggedOut, onLogout, uiState)
 //                else -> onLoggedOut()
             }
         }
@@ -110,6 +111,7 @@ private fun LoadingScreen(){
 private fun MainScreen(
     onClickEdit: () -> Unit,
     onLoggedOut : () -> Unit,
+    logout : () -> Unit,
     uiState: ProfileUiState
 ){
     Spacer(Modifier.height(32.dp))
@@ -117,7 +119,7 @@ private fun MainScreen(
         modifier = Modifier
             .fillMaxWidth()
             .background(MaterialTheme.colorScheme.primary, RoundedCornerShape(24.dp))
-            .padding(18.dp,18.dp),
+            .padding(18.dp, 18.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.Start
     ) {
@@ -150,7 +152,7 @@ private fun MainScreen(
                 Modifier
                     .clip(RoundedCornerShape(50))
                     .background(MaterialTheme.colorScheme.secondary)
-                    .padding(12.dp,4.dp),
+                    .padding(12.dp, 4.dp),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.Center
             ) {
@@ -176,7 +178,7 @@ private fun MainScreen(
         modifier = Modifier
             .fillMaxWidth()
             .background(MaterialTheme.colorScheme.primary, RoundedCornerShape(24.dp))
-            .padding(12.dp,18.dp),
+            .padding(12.dp, 18.dp),
     ) {
         Row(
             Modifier
@@ -214,8 +216,12 @@ private fun MainScreen(
     ) {
         settingCard(Icons.Filled.Home,text = "Daftar Alamat Tersimpan", "top", onClick={})
         settingCard(Icons.Filled.List,text = "Daftar Alamat Tersimpan", onClick = {})
-        settingCard(Icons.Filled.Logout, text = "Keluar Akun", "bottom", Color.Red, onClick = onLoggedOut)
-
+        settingCard(Icons.Filled.Logout, text = "Keluar Akun", "bottom", Color.Red,
+            onClick = {
+                logout()
+                onLoggedOut()
+            }
+        )
     }
 }
 
@@ -273,7 +279,12 @@ private fun settingCard(icon: ImageVector, text: String, position:String? = null
             .fillMaxWidth()
             .background(
                 MaterialTheme.colorScheme.primary,
-                RoundedCornerShape(topStart = roundedTop, topEnd = roundedTop, bottomEnd = roundedBottom,bottomStart = roundedBottom)
+                RoundedCornerShape(
+                    topStart = roundedTop,
+                    topEnd = roundedTop,
+                    bottomEnd = roundedBottom,
+                    bottomStart = roundedBottom
+                )
             )
             .padding(18.dp, 20.dp),
         horizontalArrangement = Arrangement.SpaceBetween,

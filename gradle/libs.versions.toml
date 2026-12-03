@@ -37,9 +37,6 @@ androidx-room3-compiler = { group = "androidx.room3", name = "room3-compiler", v
 squareup-retrofit2-retrofit = { group = "com.squareup.retrofit2", name = "retrofit", version = "2.11.0" }
 squareup-okhttp3-okhttp  = { group = "com.squareup.okhttp3", name = "okhttp", version = "4.12.0" }
 squareup-okhttp3-logging-interceptor = { group = "com.squareup.okhttp3", name = "logging-interceptor", version = "4.12.0" }
-converter-moshi = { module = "com.squareup.retrofit2:converter-moshi", version = "3.0.0" }
-moshi-kotlin = { module = "com.squareup.moshi:moshi-kotlin", version = "1.15.2" }
-moshi-kotlin-codegen = { module = "com.squareup.moshi:moshi-kotlin-codegen", version = "1.15.2" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }

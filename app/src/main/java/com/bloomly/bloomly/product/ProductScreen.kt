@@ -58,7 +58,7 @@ import com.bloomly.bloomly.ui.theme.LiberationSansFamily
 fun ProductScreen(
     uiState: ProductUiState,
     onBack: () -> Unit,
-    onNavBuy : () -> Unit
+    onNavBuy : (String) -> Unit
 ){
     Column(
         modifier = Modifier
@@ -163,7 +163,7 @@ fun ProductScreen(
                 .padding(24.dp),
             colors = ButtonDefaults.buttonColors(MaterialTheme.colorScheme.tertiary),
             shape = RoundedCornerShape(12.dp),
-            onClick = {onNavBuy}
+            onClick = {onNavBuy(uiState.id)}
         ) {
             Text(
                 text = "Beli Sekarang",

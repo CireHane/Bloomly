@@ -7,13 +7,8 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 
 @Composable
 fun CartRoute(
-    onNavSearch: () -> Unit,
-    onNavBuket : () -> Unit,
-    onNavHamper : () -> Unit,
-    onNavUang : () -> Unit,
-    onNavPromo: () -> Unit,
-    onNavPopular: () -> Unit,
-    onSearch : (String) -> Unit
+    onBack : () -> Unit,
+    onNavBuy : () -> Unit
 ) {
 
     val viewModel : CartViewModel = hiltViewModel()
@@ -21,12 +16,9 @@ fun CartRoute(
 
     CartScreen(
         uiState = uiState,
-        onSearch = onSearch,
-        onNavSearch = onNavSearch,
-        onNavBuket = onNavBuket,
-        onNavHamper = onNavHamper,
-        onNavUang = onNavUang,
-        onNavPromo = onNavPromo,
-        onNavPopular = onNavPopular
+        onBack = onBack,
+        onNavBuy = onNavBuy,
+        onPengirimanChecked = viewModel::onPengirimChange,
+        onPaymentChecked = viewModel::onPaymentChange
     )
 }

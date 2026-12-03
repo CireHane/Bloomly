@@ -14,7 +14,9 @@ sealed class Routes(val route:String) {
 
     data object Search : Routes("search")
 
-    data object Pesanan : Routes("pesanan")
+    data object Cart : Routes("cart/{id}"){
+        fun createRoute(id: String) = "cart/${id}"
+    }
 
     data object Product : Routes("product/{id}"){
         fun createRoute(id: String) = "product/${id}"

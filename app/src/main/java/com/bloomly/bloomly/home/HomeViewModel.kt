@@ -24,6 +24,7 @@ class HomeViewModel @Inject constructor(
     private val _uiState = MutableStateFlow(
         HomeUiState(
             isLoading = true,
+            name = null,
             popularItems = listOf()
         )
     )
@@ -38,15 +39,22 @@ class HomeViewModel @Inject constructor(
         loadedJob = viewModelScope.launch {
             _uiState.update { it.copy(isLoading = true, errorMessage = null) }
 
-            val result = runCatching { repository.getPopular() }
+            runCatching { repository.getProfile() }
+                .onSuccess { name ->
+                    _uiState.update { it.copy(name = name) }
+                }
+                .onFailure { error ->
+                    _uiState.update { it.copy(errorMessage = error.message) }
+                }
 
-            result
+            runCatching { repository.getPopular() }
                 .onSuccess { items ->
                     _uiState.update { it.copy(isLoading = false, popularItems = items) }
                 }
                 .onFailure { error ->
                     _uiState.update { it.copy(isLoading = false, errorMessage = error.message) }
                 }
+
         }
     }
 }

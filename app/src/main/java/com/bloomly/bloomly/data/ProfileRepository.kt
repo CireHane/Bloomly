@@ -2,14 +2,19 @@ package com.bloomly.bloomly.data
 
 import androidx.compose.runtime.remember
 import com.bloomly.bloomly.data.Profile
+import com.bloomly.bloomly.data.local.ProfileDao
 import javax.inject.Inject
+import kotlin.Int
 
 interface ProfileRepository{
-    suspend fun getProfile(): Profile
-    fun getCachedProfile(): Profile
+    suspend fun getProfile(): Profile?
+    suspend fun logout () : Boolean
+    suspend fun login(username: String) : Boolean
 }
 
-class FakeProfileRepository @Inject constructor()
+class FakeProfileRepository @Inject constructor(
+    private val dao : ProfileDao
+)
 : ProfileRepository
 {
     private val data = Profile(
@@ -20,13 +25,34 @@ class FakeProfileRepository @Inject constructor()
         address = "Jl. Boulevard Diponegoro No.1100, Klp. Dua, Kecamatan Kelapa Dua, Kabupaten Tangerang, Banten 15811"
     )
 
-    var cached: Profile? = null
-    override suspend fun getProfile(): Profile {
-        cached = data
-        return data
+    override suspend fun getProfile(): Profile?{
+        val profiles = dao.getProfile()
+        if(profiles.isEmpty()){
+            return null
+        }
+        else{
+           return Profile(
+               id = profiles[0].id,
+               username = profiles[0].username,
+               email = profiles[0].email,
+               phone = profiles[0].phone,
+               address = profiles[0].address
+           )
+        }
     }
 
-    override fun getCachedProfile(): Profile {
-        return cached ?: Profile()
+    override suspend fun logout(): Boolean {
+        val result = runCatching { dao.logout() }
+        result
+            .onFailure { return false }
+        return true
     }
+
+    override suspend fun login(username: String) : Boolean {
+        val result = runCatching { dao.login(username) }
+        result
+            .onFailure { return false }
+        return true
+    }
+
 }

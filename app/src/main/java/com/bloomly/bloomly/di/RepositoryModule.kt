@@ -1,7 +1,9 @@
 package com.bloomly.bloomly.di
 
 import androidx.compose.ui.tooling.preview.Preview
+import com.bloomly.bloomly.data.CartRepository
 import com.bloomly.bloomly.data.CategoryRepository
+import com.bloomly.bloomly.data.FakeCartRepository
 import com.bloomly.bloomly.data.FakeCategoryRepository
 import com.bloomly.bloomly.data.FakeHomeRepository
 import com.bloomly.bloomly.data.FakeProductsRepository
@@ -42,4 +44,11 @@ abstract class RepositoryModule {
     abstract fun bindProductsRepository(
         repo : FakeProductsRepository
     ) : ProductsRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindCartRepository(
+        repo : FakeCartRepository
+    ) : CartRepository
+
 }

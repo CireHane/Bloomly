@@ -27,15 +27,15 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
+import com.bloomly.bloomly.cart.CartRoute
 import com.bloomly.bloomly.category.CategoryScreen
-import com.bloomly.bloomly.category.search.CatagorySearchScreen
 import com.bloomly.bloomly.category.search.CategorySearchRoute
 import com.bloomly.bloomly.home.HomeRoute
-import com.bloomly.bloomly.home.HomeScreen
+import com.bloomly.bloomly.login.LoginRoute
+import com.bloomly.bloomly.login.LoginScreen
 import com.bloomly.bloomly.product.ProductRoute
 import com.bloomly.bloomly.profile.ProfileRoute
 import kotlinx.coroutines.launch
-import okhttp3.Route
 
 @Preview
 @Composable
@@ -175,32 +175,21 @@ fun MainScreen(){
                 )
             }
             composable(Routes.Login.route) {
-                LoginScreen(
-                    onSubmit = { username, password ->
-                        if(username != "" && password != ""){
-                            navController.navigate(Routes.Home.route){
-                                launchSingleTop = true
-                            }
-                        }
-                        else{
-                            scope.launch {
-                                val res = snackbarHostState.showSnackbar(
-                                    message = "Username and Password cannot be empty",
-                                    actionLabel = "Close"
-                                )
-                                when (res){
-                                    SnackbarResult.ActionPerformed -> {
-                                        snackbarHostState.currentSnackbarData?.dismiss()
-                                    }
-                                    SnackbarResult.Dismissed -> {
-                                        snackbarHostState.currentSnackbarData?.dismiss()
-                                    }
-                                }
-                            }
+                LoginRoute(
+                    onSubmit = {
+                        navController.navigate(Routes.Home.route){
+                        launchSingleTop = true
                         }
                     },
                     onRegister = {},
-                    onBack = {navController.popBackStack()}
+                    onBack = {
+                        navController.navigate(Routes.Home.route){
+                            launchSingleTop = true
+                            popUpTo(Routes.Home.route) {
+                                inclusive = true
+                            }
+                        }
+                    }
                 )
             }
             composable(Routes.Profile.route){
@@ -209,9 +198,23 @@ fun MainScreen(){
                     onLoggedOut = {
                         navController.navigate(Routes.Login.route) {
                             launchSingleTop = true
+                            popUpTo(Routes.Home.route) {
+                                inclusive = true
+                            }
                         }
                     },
                     onClickEdit = {}
+                )
+            }
+
+            composable(
+                Routes.Cart.route,
+                arguments = listOf(navArgument("id") {type = NavType.StringType})
+            )
+            {
+                CartRoute (
+                    onBack = {navController.popBackStack()},
+                    onNavBuy = {}
                 )
             }
 
@@ -222,7 +225,9 @@ fun MainScreen(){
             {
                 ProductRoute(
                     onBack = {navController.popBackStack()},
-                    onNavBuy = {}
+                    onNavBuy = { id ->
+                        navController.navigate(Routes.Cart.createRoute(id))
+                    }
                 )
             }
         }

@@ -1,7 +1,9 @@
 package com.bloomly.bloomly.cart
 
+import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.bloomly.bloomly.data.CartRepository
 import com.bloomly.bloomly.data.HomeRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Job
@@ -11,17 +13,20 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import javax.inject.Inject
+import kotlin.text.orEmpty
 
 @HiltViewModel
 class CartViewModel @Inject constructor(
-    private val repository: HomeRepository
+    private val repository: CartRepository,
+    savedStateHandle: SavedStateHandle
 ): ViewModel() {
 
+    private val productId: String = savedStateHandle.get<String>("id").orEmpty()
     private var loadedJob: Job? = null
     private val _uiState = MutableStateFlow(
         CartUiState(
             isLoading = true,
-            popularItems = listOf()
+            id = productId,
         )
     )
     val uiState: StateFlow<CartUiState> = _uiState.asStateFlow()
@@ -30,20 +35,18 @@ class CartViewModel @Inject constructor(
         refresh()
     }
 
+    fun onPengirimChange(id: Int){
+        _uiState.update { it.copy(pengiriman = id) }
+    }
+
+    fun onPaymentChange(id: Int){
+        _uiState.update { it.copy(payment = id) }
+    }
+
     fun refresh(){
         loadedJob?.cancel()
         loadedJob = viewModelScope.launch {
-            _uiState.update { it.copy(isLoading = true, errorMessage = null) }
-
-            val result =  runCatching { repository.getPopular() }
-
-            result
-                .onSuccess { items ->
-                    _uiState.update { it.copy(isLoading = false, popularItems = items) }
-                }
-                .onFailure { error ->
-                    _uiState.update { it.copy(isLoading = false, errorMessage = error.message) }
-                }
+            _uiState.update { it.copy(isLoading = false, item = repository.getItem(productId), errorMessage = null) }
         }
     }
 }

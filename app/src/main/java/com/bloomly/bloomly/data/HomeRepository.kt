@@ -4,6 +4,7 @@ import android.util.Log
 import androidx.compose.runtime.remember
 import com.bloomly.bloomly.R
 import com.bloomly.bloomly.data.Profile
+import com.bloomly.bloomly.data.local.ProfileDao
 import com.bloomly.bloomly.remote.ApiService
 import com.bloomly.bloomly.remote.ProductsDto
 import kotlinx.coroutines.delay
@@ -12,9 +13,12 @@ import kotlin.coroutines.cancellation.CancellationException
 
 interface HomeRepository{
     suspend fun getPopular(): List<Item>
+    suspend fun getProfile(): String?
 }
 
-class FakeHomeRepository @Inject constructor()
+class FakeHomeRepository @Inject constructor(
+    private val dao : ProfileDao
+)
     : HomeRepository
 {
     private val data = listOf<Item>(
@@ -66,10 +70,19 @@ class FakeHomeRepository @Inject constructor()
         ),
     )
 
-    var cached: List<Item>? = null
     override suspend fun getPopular(): List<Item> {
         delay(5_000)
         return data
+    }
+
+    override suspend fun getProfile(): String? {
+        val profiles = dao.getProfile()
+        if(profiles.isEmpty()){
+            return null
+        }
+        else{
+            return profiles[0].username
+        }
     }
 
 }

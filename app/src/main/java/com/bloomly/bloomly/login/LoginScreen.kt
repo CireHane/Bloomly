@@ -1,5 +1,4 @@
-
-package com.bloomly.bloomly
+package com.bloomly.bloomly.login
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -8,11 +7,11 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicSecureTextField
 import androidx.compose.foundation.text.input.TextFieldLineLimits
+import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.foundation.text.input.TextObfuscationMode
 import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material.icons.filled.ArrowBackIosNew
 import androidx.compose.material.icons.filled.ArrowForward
 import androidx.compose.material.icons.filled.CardGiftcard
@@ -37,13 +36,14 @@ private val HintText = Color(0xFFB49FA2)
 
 @Composable
 fun LoginScreen(
-    onSubmit: (String, String) -> Unit,
+    onSubmit: () -> Unit,
     onRegister: () -> Unit = {},
-    onBack: () -> Unit = {}
+    onBack: () -> Unit = {},
+    onLogin: (String) -> Unit
 ) {
 
-    val email = rememberTextFieldState()
-    val password = rememberTextFieldState()
+    val email = TextFieldState()
+    val password = TextFieldState()
 
     var showPassword by remember { mutableStateOf(false) }
     var emailError by remember { mutableStateOf(false) }
@@ -165,7 +165,7 @@ fun LoginScreen(
                 Spacer(Modifier.width(6.dp))
 
                 Text(
-                    "Email atau Nomor HP",
+                    "Username",
                     fontSize = 13.sp,
                     color = DarkText
                 )
@@ -180,7 +180,7 @@ fun LoginScreen(
                     .height(58.dp),
                 placeholder = {
                     Text(
-                        "nama@email.com / 0812xxx",
+                        "John Doe",
                         fontSize = 13.sp,
                         color = HintText
                     )
@@ -302,10 +302,8 @@ fun LoginScreen(
 
                     if (!emailError && !passwordError) {
                         showPassword = false
-                        onSubmit(
-                            email.text.toString(),
-                            password.text.toString()
-                        )
+                        onLogin(email.text.toString())
+                        onSubmit()
                     }
                 },
                 modifier = Modifier
