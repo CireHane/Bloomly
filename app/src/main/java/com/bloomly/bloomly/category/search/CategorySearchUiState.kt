@@ -10,4 +10,5 @@ data class CategorySearchUiState (
     var sort : Int = -1,
     val errorMessage : String? = null
 ) {
+    val isItemsEmpty: Boolean get() = !isLoading and items.isEmpty()
 }

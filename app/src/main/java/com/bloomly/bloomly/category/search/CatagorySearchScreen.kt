@@ -37,6 +37,7 @@ import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -83,6 +84,27 @@ fun CatagorySearchScreen(
     var filter by rememberSaveable { mutableStateOf(filterStart) }
     var sort by rememberSaveable { mutableStateOf(sortStart) }
     var promo by rememberSaveable { mutableStateOf(promoStart) }
+
+    LaunchedEffect(filterStart, promoStart, sortStart) {
+        if(filterStart != "" || !promo || sortStart !=""){
+            var c = -1
+            when(filterStart){
+                "bunga" -> c = 0
+                "uang" -> c = 1
+                "hamper" -> c = 2
+            }
+
+            var s = -1
+            when(sortStart){
+                "terlaris" -> s = 0
+                "termurah" -> s = 1
+            }
+
+            onFilterChange(c)
+            onPromoChange(promoStart)
+            onSortChange(s)
+        }
+    }
 
     Column(
         Modifier
@@ -356,6 +378,7 @@ fun CatagorySearchScreen(
 
         when{
             uiState.isLoading -> LoadingCompose()
+            uiState.isItemsEmpty -> EmptyCompose()
             else -> ListProduct(uiState.items, onNavItems)
         }
     }
@@ -375,7 +398,6 @@ private fun ListProduct(items: List<Item>, onProduct: (String) -> Unit){
             .verticalScroll(rememberScrollState())
     ) {
         items.forEach { item ->
-
             Card(
                 modifier = Modifier
                     .clickable(onClick = {onProduct(item.id)}),
@@ -428,6 +450,22 @@ fun LoadingCompose(){
         CircularProgressIndicator(
             color = MaterialTheme.colorScheme.tertiary,
             strokeWidth = 6.dp
+        )
+    }
+}
+
+@Composable
+fun EmptyCompose(){
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(vertical = 80.dp),
+        contentAlignment = Alignment.Center
+    ) {
+        Text(
+            "There items Found!",
+            fontFamily = LiberationSansFamily,
+            fontWeight = FontWeight.SemiBold
         )
     }
 }

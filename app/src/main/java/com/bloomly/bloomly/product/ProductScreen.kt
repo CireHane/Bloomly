@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.ExperimentalGridApi
 import androidx.compose.foundation.layout.Grid
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -42,6 +43,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.modifier.ModifierLocal
 import androidx.compose.ui.modifier.modifierLocalProvider
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
@@ -87,94 +89,100 @@ fun ProductScreen(
             )
         }
 
-        Spacer(Modifier.height(20.dp))
-        Box(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(24.dp),
-            contentAlignment = Alignment.Center
-        ){
-            Image(
-                painterResource(uiState.item?.image ?: R.drawable.placeholder_400),
-                contentDescription = null,
-                Modifier.fillMaxWidth()
-            )
-        }
-        Spacer(Modifier.height(48.dp))
-        Row(
-            Modifier
-                .fillMaxWidth()
-                .padding(24.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.SpaceBetween
-        ) {
-            Column() {
+        when{
+            uiState.isLoading -> LoadingCompose()
+            uiState.item==null -> ItemLostCompose()
+            else -> {
+                Spacer(Modifier.height(20.dp))
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(24.dp),
+                    contentAlignment = Alignment.Center
+                ){
+                    Image(
+                        painterResource(uiState.item?.image ?: R.drawable.placeholder_400),
+                        contentDescription = null,
+                        Modifier.fillMaxWidth()
+                    )
+                }
+                Spacer(Modifier.height(48.dp))
+                Row(
+                    Modifier
+                        .fillMaxWidth()
+                        .padding(24.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceBetween
+                ) {
+                    Column() {
+                        Text(
+                            text = uiState.item?.name ?: "",
+                            textAlign = TextAlign.Start,
+                            fontFamily = LiberationSansFamily,
+                            fontWeight = FontWeight.Bold,
+                            fontSize = 5.em
+                        )
+                        Spacer(Modifier.height(10.dp))
+                        Text(
+                            text = "Rp." + formatPrice(uiState.item?.price ?: 0),
+                            textAlign = TextAlign.Start,
+                            fontFamily = LiberationSansFamily,
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.tertiary,
+                            fontSize = 5.em
+                        )
+                    }
+                    Row() {
+                        Icon(
+                            Icons.Filled.Star,
+                            contentDescription = null
+                        )
+                        Text(
+                            text = "5.0",
+                            textAlign = TextAlign.Start,
+                            fontFamily = LiberationSansFamily,
+                            fontSize = 3.em
+                        )
+                        Spacer(Modifier.width(4.dp))
+                        Text(
+                            text = "(120)",
+                            textAlign = TextAlign.Start,
+                            fontFamily = LiberationSansFamily,
+                            color = MaterialTheme.colorScheme.tertiary,
+                            fontSize = 3.em
+                        )
+                    }
+                }
                 Text(
-                    text = uiState.item?.name ?: "",
+                    text = uiState.item?.desc ?: "Description",
+                    Modifier.fillMaxWidth(0.9f),
                     textAlign = TextAlign.Start,
                     fontFamily = LiberationSansFamily,
                     fontWeight = FontWeight.Bold,
-                    fontSize = 5.em
+                    fontSize = 3.em,
+                    color = MaterialTheme.colorScheme.tertiary
                 )
-                Spacer(Modifier.height(10.dp))
-                Text(
-                    text = "Rp." + formatPrice(uiState.item?.price ?: 0),
-                    textAlign = TextAlign.Start,
-                    fontFamily = LiberationSansFamily,
-                    fontWeight = FontWeight.Bold,
-                    color = MaterialTheme.colorScheme.tertiary,
-                    fontSize = 5.em
-                )
+                Spacer(Modifier.height(50.dp))
+                Button(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(24.dp),
+                    colors = ButtonDefaults.buttonColors(MaterialTheme.colorScheme.tertiary),
+                    shape = RoundedCornerShape(12.dp),
+                    onClick = {onNavBuy(uiState.id)}
+                ) {
+                    Text(
+                        text = "Beli Sekarang",
+                        modifier = Modifier
+                            .padding(12.dp),
+                        textAlign = TextAlign.Start,
+                        fontFamily = LiberationSansFamily,
+                        fontWeight = FontWeight.Bold,
+                        fontSize = 5.em,
+                        color = MaterialTheme.colorScheme.primary
+                    )
+                }
             }
-            Row() {
-                Icon(
-                    Icons.Filled.Star,
-                    contentDescription = null
-                )
-                Text(
-                    text = "5.0",
-                    textAlign = TextAlign.Start,
-                    fontFamily = LiberationSansFamily,
-                    fontSize = 3.em
-                )
-                Spacer(Modifier.width(4.dp))
-                Text(
-                    text = "(120)",
-                    textAlign = TextAlign.Start,
-                    fontFamily = LiberationSansFamily,
-                    color = MaterialTheme.colorScheme.tertiary,
-                    fontSize = 3.em
-                )
-            }
-        }
-        Text(
-            text = uiState.item?.desc ?: "Description",
-            Modifier.fillMaxWidth(0.9f),
-            textAlign = TextAlign.Start,
-            fontFamily = LiberationSansFamily,
-            fontWeight = FontWeight.Bold,
-            fontSize = 3.em,
-            color = MaterialTheme.colorScheme.tertiary
-        )
-        Spacer(Modifier.height(50.dp))
-        Button(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(24.dp),
-            colors = ButtonDefaults.buttonColors(MaterialTheme.colorScheme.tertiary),
-            shape = RoundedCornerShape(12.dp),
-            onClick = {onNavBuy(uiState.id)}
-        ) {
-            Text(
-                text = "Beli Sekarang",
-                modifier = Modifier
-                    .padding(12.dp),
-                textAlign = TextAlign.Start,
-                fontFamily = LiberationSansFamily,
-                fontWeight = FontWeight.Bold,
-                fontSize = 5.em,
-                color = MaterialTheme.colorScheme.primary
-            )
         }
     }
 }
@@ -183,7 +191,7 @@ fun ProductScreen(
 fun LoadingCompose(){
     Box(
         modifier = Modifier
-            .fillMaxWidth()
+            .fillMaxSize()
             .padding(vertical = 64.dp),
         contentAlignment = Alignment.Center
     ) {
@@ -207,6 +215,21 @@ fun ErrorCompose(error : String){
             error,
             fontFamily = LiberationSansFamily,
             fontWeight = FontWeight.Normal
+        )
+    }
+}
+
+@Composable
+fun ItemLostCompose(){
+    Box(
+        modifier =
+            Modifier.fillMaxSize(),
+        contentAlignment = Alignment.Center
+    ){
+        Text(
+            "Item not Found",
+            fontFamily = LiberationSansFamily,
+            fontWeight = FontWeight.Bold
         )
     }
 }

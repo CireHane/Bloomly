@@ -12,10 +12,7 @@ import kotlin.coroutines.cancellation.CancellationException
 
 interface CategoryRepository{
     suspend fun getPopular(): List<Item>
-    suspend fun getBuket(): List<Item>
-    suspend fun getUang(): List<Item>
-    suspend fun getHamper(): List<Item>
-    suspend fun getPromo(): List<Item>
+    suspend fun getItem(category: Int, promo: Boolean = false): List<Item>
 }
 
 class FakeCategoryRepository @Inject constructor()
@@ -71,26 +68,23 @@ class FakeCategoryRepository @Inject constructor()
     )
 
     override suspend fun getPopular(): List<Item> {
-        delay(5_000)
+        delay(1_000)
         return data
     }
 
-    override suspend fun getBuket(): List<Item> {
-        return data.filter { it -> it.category==0 }
-    }
+    override suspend fun getItem(category: Int, promo: Boolean): List<Item> {
+        var out : List<Item>
+        delay(1_000)
+        if(category >= 0)
+            out = data.filter { it.category==category }
+        else
+            out = data.filter { it.promo || !promo }
 
-    override suspend fun getUang(): List<Item> {
-        return data.filter { it -> it.category==1 }
-    }
+        if(promo)
+            return out.filter { it.promo }
 
-    override suspend fun getHamper(): List<Item> {
-        return data.filter { it -> it.category==2 }
+        return out
     }
-
-    override suspend fun getPromo(): List<Item> {
-        return data.filter { it -> it.promo }
-    }
-
 }
 
 //class HomeRepositoryImpl @Inject constructor(

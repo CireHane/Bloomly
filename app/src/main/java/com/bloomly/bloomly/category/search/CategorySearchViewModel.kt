@@ -53,17 +53,7 @@ class CategorySearchViewModel @Inject constructor(
         viewModelScope.launch {
             _uiState.update { it.copy(isLoading = true, errorMessage = null) }
 
-            var result : Result<List<Item>>
-            if(_uiState.value.filter == 0)
-                result = runCatching { repository.getBuket() }
-            else if(_uiState.value.filter == 1)
-                result = runCatching { repository.getUang() }
-            else if(_uiState.value.filter == 2)
-                result = runCatching { repository.getHamper() }
-            else if(_uiState.value.promo)
-                result = runCatching { repository.getPromo() }
-            else
-                result = runCatching { repository.getPopular() }
+            val result = runCatching { repository.getItem(_uiState.value.filter, _uiState.value.promo) }
 
             result
                 .onSuccess { items ->
