@@ -214,7 +214,11 @@ fun MainScreen(){
             {
                 CartRoute (
                     onBack = {navController.popBackStack()},
-                    onNavBuy = {}
+                    onNavBuy = {
+                        navController.navigate(Routes.Home.route){
+                            launchSingleTop = true
+                        }
+                    }
                 )
             }
 

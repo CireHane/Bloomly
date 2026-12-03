@@ -42,8 +42,8 @@ fun LoginScreen(
     onLogin: (String) -> Unit
 ) {
 
-    val email = TextFieldState()
-    val password = TextFieldState()
+    val email = remember { TextFieldState() }
+    val password = remember { TextFieldState() }
 
     var showPassword by remember { mutableStateOf(false) }
     var emailError by remember { mutableStateOf(false) }

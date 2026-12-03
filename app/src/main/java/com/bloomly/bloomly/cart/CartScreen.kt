@@ -119,10 +119,10 @@ fun CartScreen(
         Button(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(24.dp),
+                .padding(24.dp, 18.dp),
             colors = ButtonDefaults.buttonColors(MaterialTheme.colorScheme.tertiary),
             shape = RoundedCornerShape(12.dp),
-            onClick = {onNavBuy}
+            onClick = onNavBuy
         ) {
             Text(
                 text = "Checkout",
